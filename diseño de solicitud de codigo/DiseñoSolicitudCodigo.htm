@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estructura Genérica: Solicitud de Código</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    height: 350px;
+    max-height: 400px;
+}
+@media (min-width: 768px) {
+    .chart-container {
+        height: 400px;
+    }
+}
+body {
+    background-color: #f8fafc;
+    color: #1e293b;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+.material-card {
+    background: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    padding: 1.5rem;
+    transition: box-shadow 0.3s ease;
+}
+.material-card:hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+.flow-arrow {
+    font-size: 2rem;
+    color: #ec4899;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.field-item {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 0.875rem;
+}
+.field-item:last-child {
+    border-bottom: none;
+}
+.field-type {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 9999px;
+    margin-right: 0.5rem;
+    font-weight: bold;
+}
+.type-text { background-color: #e0e7ff; color: #4338ca; }
+.type-num { background-color: #ccfbf1; color: #0f766e; }
+.type-bool { background-color: #fce7f3; color: #be185d; }
+.type-date { background-color: #fef3c7; color: #b45309; }
+</style>
+</head>
+<body class="antialiased pb-20">
+
+    <header class="bg-[#4338ca] text-white py-12 px-6 shadow-lg mb-10">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-[#14b8a6] font-bold tracking-wider uppercase text-sm mb-2">&#9632; Plantilla Base de Datos</p>
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Estructura del Formulario de Solicitud</h1>
+            <p class="text-lg md:text-xl text-indigo-100 max-w-3xl">Mapeo genérico de flujos y campos requeridos para la creación y aprobación de proyectos o subcódigos.</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8">
+
+        <section class="md:col-span-12 mb-2">
+            <div class="material-card bg-indigo-50 border-l-4 border-[#4338ca]">
+                <h2 class="font-bold text-[#4338ca] text-xl mb-2">&#128203; Resumen Ejecutivo</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Este documento presenta la arquitectura funcional y de datos para la <strong>Solicitud de Código</strong> en INGETEC. Su propósito es estandarizar la captura de información administrativa, técnica y financiera, garantizando un flujo de validación jerárquico que asegure la coherencia de los datos y la correcta asignación de centros de costos antes de la ejecución operativa de cualquier proyecto.
+                </p>
+            </div>
+        </section>
+
+        <section class="md:col-span-12 mb-8 mt-4">
+            <h2 class="text-2xl font-bold text-[#4338ca] border-b-2 border-[#14b8a6] pb-2 mb-4 inline-block">1. Flujo de Aprobación Institucional</h2>
+            <p class="mb-6 text-gray-600">Representación lógica de los estados por los que transita la solicitud desde su concepción hasta la asignación del código.</p>
+
+            <div class="material-card bg-gray-50 overflow-x-auto">
+                <div class="flex flex-col md:flex-row items-center justify-between min-w-[900px] py-4">
+                    <div class="bg-white border-2 border-[#4338ca] rounded-lg p-4 text-center w-48 shadow-sm">
+                        <div class="text-2xl mb-2">&#128100;</div>
+                        <h3 class="font-bold text-[#4338ca] text-sm">Creación Solicitud</h3>
+                        <p class="text-xs text-gray-500 mt-1">[Usuario Solicitante]</p>
+                    </div>
+                    
+                    <div class="flow-arrow my-2 md:my-0">&#10132;</div>
+                    
+                    <div class="bg-white border-2 border-[#f59e0b] rounded-lg p-4 text-center w-48 shadow-sm">
+                        <div class="text-2xl mb-2">&#128119;</div>
+                        <h3 class="font-bold text-[#f59e0b] text-sm">Autorización</h3>
+                        <p class="text-xs text-gray-500 mt-1">[Dirección/Coordinación]</p>
+                    </div>
+
+                    <div class="flow-arrow my-2 md:my-0">&#10132;</div>
+
+                    <div class="bg-white border-2 border-[#ec4899] rounded-lg p-4 text-center w-48 shadow-sm">
+                        <div class="text-2xl mb-2">&#128221;</div>
+                        <h3 class="font-bold text-[#ec4899] text-sm">Visto Bueno (VoBo)</h3>
+                        <p class="text-xs text-gray-500 mt-1">[Gerencia de Proyectos]</p>
+                    </div>
+
+                    <div class="flow-arrow my-2 md:my-0">&#10132;</div>
+
+                    <div class="bg-white border-2 border-[#8b5cf6] rounded-lg p-4 text-center w-48 shadow-sm">
+                        <div class="text-2xl mb-2">&#128209;</div>
+                        <h3 class="font-bold text-[#8b5cf6] text-sm">Revisión Contratos</h3>
+                        <p class="text-xs text-gray-500 mt-1">[Área de Contratos]</p>
+                    </div>
+
+                    <div class="flow-arrow my-2 md:my-0">&#10132;</div>
+
+                    <div class="bg-[#14b8a6] text-white rounded-lg p-4 text-center w-48 shadow-md">
+                        <div class="text-2xl mb-2">&#128273;</div>
+                        <h3 class="font-bold text-white text-sm">Aprobación Final</h3>
+                        <p class="text-xs text-teal-100 mt-1">[Encargado de Aprobación]</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="md:col-span-12 mt-4">
+            <h2 class="text-2xl font-bold text-[#4338ca] border-b-2 border-[#14b8a6] pb-2 mb-4 inline-block">2. Diccionario de Campos por Sección</h2>
+            <p class="mb-6 text-gray-600">Revisa este listado e indícame si sobran campos, si faltan, o si la descripción no corresponde a la realidad del proceso.</p>
+        </section>
+
+        <div class="md:col-span-4">
+            <div class="material-card h-full border-t-4 border-[#4338ca]">
+                <h3 class="font-bold text-lg text-[#1e293b] mb-4">A. Encabezado de Solicitud</h3>
+                <ul>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-num">NUM</span> <span class="font-semibold text-gray-800 text-sm">Solicitud No</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Identificador único autogenerado para el rastreo de la solicitud.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-date">DAT</span> <span class="font-semibold text-gray-800 text-sm">Fecha</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Fecha de creación o radicación de la solicitud en el sistema.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Usuario</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Nombre del colaborador responsable de crear el registro.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Dependencia</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Área principal o vicepresidencia a la que pertenece el usuario.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">División</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Unidad de negocio o gerencia técnica específica.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Departamento</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Equipo técnico o administrativo puntual (ej. Hidrología y Drenajes).</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Solicitud de (Tipo)</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Indica si se creará un código principal nuevo o un subcódigo.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Subcódigo generado a partir de</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Proyecto padre del cual se derivará este nuevo centro de costo.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="md:col-span-4">
+            <div class="material-card h-full border-t-4 border-[#ec4899]">
+                <h3 class="font-bold text-lg text-[#1e293b] mb-4">B. Gestión de Aprobaciones</h3>
+                <ul>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Propuesta originada mediante</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Formato base que da origen al proyecto (ej. Formato Go No Go).</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Link al Drive de propuesta</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Enlace al repositorio documental con los soportes.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-bool">BOL</span> <span class="font-semibold text-gray-800 text-sm">¿Solicitud enviada a jefe?</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Indicador de escalamiento inicial a jefatura.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-bool">BOL</span> <span class="font-semibold text-gray-800 text-sm">¿Solicitud autorizada?</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Estado de la primera validación operativa.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Jefe que autoriza</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Nombre del superior directo que otorga el primer aval.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Comentario quien autoriza</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Observaciones técnicas del jefe (ej. "Aprobación urgente para campo").</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">VoBo</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Nombre del directivo/gerente que da el Visto Bueno gerencial.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Observaciones del usuario</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Justificación general provista por el creador de la solicitud.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-bool">BOL</span> <span class="font-semibold text-gray-800 text-sm">Solicitud enviada a encargado?</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Paso final de notificación para apertura en sistema.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Encargado de aprobar</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Persona de control responsable de ejecutar la creación final.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Comentarios de la aprobación</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Anotaciones finales del encargado que emite el código.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Comentarios VoBo</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Retroalimentación o condicionantes del directivo.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Evaluación de oportunidad</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Archivo PDF anexo con el análisis de viabilidad (EON).</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="md:col-span-4">
+            <div class="material-card h-full border-t-4 border-[#14b8a6]">
+                <h3 class="font-bold text-lg text-[#1e293b] mb-4">C. Información del Trabajo</h3>
+                <ul>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Empresa</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Razón social de la filial de Ingetec ejecutora.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">División (Empresa)</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Unidad operativa encargada del servicio.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Tipo de servicio</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Categoría del trabajo (ej. Estudios y Diseños, Interventoría).</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-bool">BOL</span> <span class="font-semibold text-gray-800 text-sm">¿Trabajo facturable?</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Indica si el proyecto generará cuentas de cobro al cliente.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Director</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Líder principal y responsable de la ejecución del contrato.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Coordinador</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Apoyo gerencial o líder operativo secundario.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Cliente</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Razón social de la empresa contratante.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Nombre Proyecto</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Título oficial y comercial del trabajo a ejecutar.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Objeto</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Descripción del alcance técnico y los entregables esperados.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-num">NUM</span> <span class="font-semibold text-gray-800 text-sm">Respuesta No</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Consecutivo interno de la propuesta comercial aceptada.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-date">DAT</span> <span class="font-semibold text-gray-800 text-sm">Fecha Respuesta</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Fecha de envío formal de la propuesta comercial al cliente.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Sector / Subsector</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Clasificación industrial (ej. Minería / Extracción).</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Enlaces Site/Drive generado</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Repositorios oficiales de SharePoint creados para la obra.</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="md:col-span-4">
+            <div class="material-card h-full border-t-4 border-[#f59e0b]">
+                <h3 class="font-bold text-lg text-[#1e293b] mb-4">D. Estructura del Código</h3>
+                <ul>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Empresa (ID)</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Identificador contable de la sociedad (ej. 000).</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-num">NUM</span> <span class="font-semibold text-gray-800 text-sm">Estado</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Bandera de vigencia en el sistema contable (ej. 0 activo).</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Código principal</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Número maestro asignado al contrato completo.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Subcódigo</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Sufijo numérico para segregar costos por frentes de trabajo.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Cargo</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Perfil de costos o clasificación de tarifa asociada.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Descripción del subcódigo</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Nombre corto para identificar la fase (ej. "Extensión año adicional").</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="md:col-span-4">
+            <div class="material-card h-full border-t-4 border-[#8b5cf6]">
+                <h3 class="font-bold text-lg text-[#1e293b] mb-4">E. Contrato y Facturación</h3>
+                <ul>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Sistema de cobro</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Modalidad financiera aplicable (ej. Precio Fijo, Reembolsable).</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Contrato No</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Referencia alfanumérica del documento legal vinculante.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-num">NUM</span> <span class="font-semibold text-gray-800 text-sm">Plazo (meses)</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Duración calendarizada pactada para la ejecución.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-num">NUM</span> <span class="font-semibold text-gray-800 text-sm">Valor sin IVA</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Monto económico total sobre el cual se rigen los honorarios.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-num">NUM</span> <span class="font-semibold text-gray-800 text-sm">Factor Multiplicador</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Índice aplicado sobre costos directos para el cobro al cliente.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Unidad Monetaria</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Moneda de emisión de las facturas (ej. Pesos, Dólares).</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-num">NUM</span> <span class="font-semibold text-gray-800 text-sm">TRM Establecido</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Tasa representativa de cambio fijada en el contrato (si aplica).</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="md:col-span-4">
+            <div class="material-card h-full border-t-4 border-[#3b82f6]">
+                <h3 class="font-bold text-lg text-[#1e293b] mb-4">F. Personal y Talento</h3>
+                <ul>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Programador 1</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Profesional designado para planificación en Microsoft Project / ERP.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Programador 2</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Profesional auxiliar de programación del proyecto.</p>
+                    </li>
+                    <li class="field-item flex-col !items-start">
+                        <div class="flex items-center"><span class="field-type type-text">TXT</span> <span class="font-semibold text-gray-800 text-sm">Ordenador autorizado del gasto</span></div>
+                        <p class="text-xs text-gray-500 mt-1 ml-[3.2rem] leading-tight">Funcionario con facultad financiera para aprobar compras viáticos (diferente al director).</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="md:col-span-12 mt-10 mb-8">
+            <h2 class="text-2xl font-bold text-[#4338ca] border-b-2 border-[#14b8a6] pb-2 mb-4 inline-block">3. Detalle de las Etapas del Flujo</h2>
+            <p class="mb-6 text-gray-600">Descripción funcional de los roles y validaciones requeridas en cada paso del ciclo de vida de la solicitud.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="material-card border-l-4 border-[#4338ca]">
+                    <h3 class="font-bold text-lg text-[#4338ca] flex items-center"><span class="text-2xl mr-2">&#128100;</span> 1. Creación Solicitud</h3>
+                    <p class="text-sm text-gray-600 mt-2">El usuario solicitante consolida y registra la información base del proyecto, justificando la necesidad técnica y financiera. Adjunta documentación de soporte clave para el proceso.</p>
+                </div>
+                <div class="material-card border-l-4 border-[#f59e0b]">
+                    <h3 class="font-bold text-lg text-[#f59e0b] flex items-center"><span class="text-2xl mr-2">&#128119;</span> 2. Autorización</h3>
+                    <p class="text-sm text-gray-600 mt-2">Aprobación a cargo de la dirección o coordinación del proyecto. Se valida la coherencia de los datos técnicos ingresados y se otorga el aval operativo para avanzar el trámite.</p>
+                </div>
+                <div class="material-card border-l-4 border-[#ec4899]">
+                    <h3 class="font-bold text-lg text-[#ec4899] flex items-center"><span class="text-2xl mr-2">&#128221;</span> 3. Visto Bueno (VoBo)</h3>
+                    <p class="text-sm text-gray-600 mt-2">Aprobación por parte de la Gerencia de Proyectos. Confirma que la solicitud está alineada con los objetivos estratégicos, el portafolio y la planeación presupuestal del área.</p>
+                </div>
+                <div class="material-card border-l-4 border-[#8b5cf6]">
+                    <h3 class="font-bold text-lg text-[#8b5cf6] flex items-center"><span class="text-2xl mr-2">&#128209;</span> 4. Revisión Contratos</h3>
+                    <p class="text-sm text-gray-600 mt-2">Auditoría administrativa y financiera. Adicional a los datos de facturación, se verifican rigurosamente los datos contractuales (cliente, objeto, valor, vigencia, número de contrato o documento contractual) para asegurar el cumplimiento de los estándares de la empresa.</p>
+                </div>
+                <div class="material-card border-l-4 border-[#14b8a6] md:col-span-2">
+                    <h3 class="font-bold text-lg text-[#14b8a6] flex items-center"><span class="text-2xl mr-2">&#128273;</span> 5. Aprobación Final</h3>
+                    <p class="text-sm text-gray-600 mt-2">El encargado de aprobación final consolida todos los vistos buenos previos, genera oficialmente el Código y Subcódigo en el sistema contable y notifica la activación a las partes interesadas.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-gray-200 mt-16 py-8 text-center text-sm text-gray-500">
+        <p>Infografía de Estructura de Datos Genérica</p>
+    </footer>
+
+</body>
+</html>
